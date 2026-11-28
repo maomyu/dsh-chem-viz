@@ -1,0 +1,7 @@
+# 化学可视化的默认配置层。
+# directory：课程 JSON 与生成记录（不写用户工作区）。
+- insert:
+    - id: chem-viz
+      name: dsh-chem-viz
+      config:
+        directory: !!js dshHomePath('chem-viz')

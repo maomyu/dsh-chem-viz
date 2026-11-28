@@ -1,0 +1,235 @@
+{
+  "id": "lead-smelting",
+  "scene": { "kind": "lead-smelting" },
+  "subject": "化学",
+  "badge": "高考真题",
+  "context": "2026 · 湖南卷 · 化学 · 第16题",
+  "title": "硫化铅精矿制高纯铅",
+  "subtitle": "化学工艺流程题 · 加压氧化 → 胺浸 → 沉铅 → 高温还原",
+  "intro": "一种由硫化铅精矿（含 PbS 及少量 ZnS、CdS）制备高纯铅的工艺流程如下：",
+  "sourceLabel": "2026 湖南卷 · 化学 · 第16题（按参考帧重建）",
+  "flow": {
+    "nodes": [
+      { "id": "ore", "label": "硫化铅精矿", "x": 4, "y": 44, "kind": "side" },
+      { "id": "oxidation", "label": "加压氧化", "x": 16, "y": 44, "kind": "main" },
+      { "id": "leaching", "label": "胺浸", "x": 32, "y": 44, "kind": "main" },
+      { "id": "precipitation", "label": "沉铅", "x": 48, "y": 44, "kind": "main" },
+      { "id": "reduction", "label": "高温还原", "x": 65, "y": 44, "kind": "main" },
+      { "id": "product", "label": "高纯铅", "x": 84, "y": 44, "kind": "side" },
+      { "id": "acid", "label": "酸性溶液", "x": 17, "y": 74, "kind": "side" },
+      { "id": "sulfur", "label": "单质 S", "x": 34, "y": 74, "kind": "side" },
+      { "id": "regen", "label": "再生", "x": 49, "y": 74, "kind": "main" },
+      { "id": "calcium", "label": "含钙粗产品", "x": 66, "y": 74, "kind": "side" }
+    ],
+    "edges": [
+      { "id": "e1", "from": "ore", "to": "oxidation", "kind": "main" },
+      { "id": "e2", "from": "oxidation", "to": "leaching", "kind": "main", "label": "PbSO₄" },
+      { "id": "e3", "from": "leaching", "to": "precipitation", "kind": "main", "label": "[Pb(en)₂]SO₄" },
+      { "id": "e4", "from": "precipitation", "to": "reduction", "kind": "main", "label": "Pb₂(OH)₂CO₃" },
+      { "id": "e5", "from": "reduction", "to": "product", "kind": "main" },
+      { "id": "e6", "from": "oxidation", "to": "acid", "kind": "side" },
+      { "id": "e7", "from": "regen", "to": "sulfur", "kind": "side" },
+      { "id": "e8", "from": "precipitation", "to": "regen", "kind": "side" },
+      { "id": "e9", "from": "regen", "to": "leaching", "kind": "circulation", "label": "en / 烯烃" },
+      { "id": "e10", "from": "reduction", "to": "precipitation", "kind": "circulation", "label": "CO₂" },
+      { "id": "e11", "from": "regen", "to": "calcium", "kind": "side" }
+    ]
+  },
+  "known": [
+    "① 乙二胺（H₂NCH₂CH₂NH₂，简写为 en）为一种二元弱碱。",
+    "② Ksp[Zn(OH)₂] = 3.0×10⁻¹⁷，Ksp[Cd(OH)₂] = 7.2×10⁻¹⁵。",
+    "③ 金属离子浓度不超过 1.0×10⁻⁵ mol·L⁻¹ 时，认为该离子已沉淀完全。"
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "prompt": "Pb 在元素周期表中的位置为第六周期第____族。",
+      "options": [],
+      "answer": "ⅣA",
+      "explain": "Pb 与 C、Si、Ge、Sn 同主族，位于第六周期第ⅣA族。",
+      "stages": ["storage", "oxidation"]
+    },
+    {
+      "n": 2,
+      "prompt": "“加压氧化”中，PbS 发生反应的离子方程式为____；采用加压操作可提高反应速率，原因是____。",
+      "options": [],
+      "answer": "2PbS + O₂ + 4H⁺ + 2SO₄²⁻ =加压= 2PbSO₄ + 2S + 2H₂O；增大体系中氧气的压强（或浓度），提高单位体积内活化分子数，从而加快反应速率",
+      "explain": "S 由 -2 价升到 0 价，O₂ 得电子；H⁺、SO₄²⁻ 来自硫酸，产物有单质 S。加压使气相中 O₂ 的分压/浓度增大，与 PbS 的有效碰撞频率提高。",
+      "stages": ["oxidation"]
+    },
+    {
+      "n": 3,
+      "prompt": "“酸性溶液”经处理后，Cd²⁺、Zn²⁺ 浓度分别为 0.01 mol·L⁻¹、0.02 mol·L⁻¹，调 pH 使 Zn²⁺ 恰好沉淀完全时（假设溶液体积不变），Cd²⁺____（填标号）。",
+      "options": ["a. 沉淀完全", "b. 部分沉淀", "c. 未沉淀"],
+      "answer": "b",
+      "explain": "Zn²⁺ 恰好沉淀完全时 c(Zn²⁺)=1.0×10⁻⁵ mol·L⁻¹，由 Ksp[Zn(OH)₂] 得 c(OH⁻)=√(3.0×10⁻¹⁷/1.0×10⁻⁵)=1.73×10⁻⁶ mol·L⁻¹。此时 Q(Cd)=0.01×(1.73×10⁻⁶)²=3.0×10⁻¹⁴ > Ksp[Cd(OH)₂]=7.2×10⁻¹⁵，Cd(OH)₂ 会析出；但平衡后 c(Cd²⁺)=7.2×10⁻¹⁵/3.0×10⁻¹²=2.4×10⁻³ mol·L⁻¹ > 1.0×10⁻⁵ mol·L⁻¹，所以 Cd²⁺ 部分沉淀。",
+      "stages": ["oxidation", "storage"]
+    },
+    {
+      "n": 4,
+      "prompt": "沉铅过程中，向 [Pb(en)₂]SO₄ 溶液中通入 CO₂，溶液 pH 减小，Pb 转化为碱式碳酸铅 [Pb₂(OH)₂CO₃]。下列说法正确的是____（填标号）。",
+      "options": [
+        "a. 配合物 [Pb(en)₂]SO₄ 中的配位原子为 N",
+        "b. “沉铅”过程中，溶液 pH 增大",
+        "c. 流程中烯烃和乙二胺得到了循环利用"
+      ],
+      "answer": "ac",
+      "explain": "a：en 中 N 有孤对电子，[Pb(en)₂]²⁺ 的配位原子为 N，正确。b：通入 CO₂ 消耗碱性物质并生成碳酸盐，溶液 pH 减小，错误。c：再生后烯烃和乙二胺返回胺浸，循环利用，正确。",
+      "stages": ["leaching", "precipitation", "regeneration"]
+    }
+  ],
+  "stages": [
+    {
+      "id": "overview",
+      "tab": "全景",
+      "title": "全流程总览",
+      "focus": "overview",
+      "chips": [
+        { "label": "湿法炼铅", "detail": "硫化铅精矿 → 高纯铅" },
+        { "label": "闭环", "detail": "CO₂ / en / 烯烃" }
+      ],
+      "equation": "PbS → PbSO₄ → [Pb(en)₂]SO₄ → Pb₂(OH)₂CO₃ → Pb",
+      "body": [
+        "这条线先用硫酸和空气加压，把 PbS 氧化成 PbSO₄；再用乙二胺把铅溶出，通 CO₂ 沉铅，最后用 CH₄ 高温还原得到高纯铅。",
+        "乙二胺和烯烃在“再生”后返回胺浸，CO₂ 返回沉铅，构成闭路循环。"
+      ],
+      "caption": "这是一条湿法炼铅流水线：精矿先加压氧化，再胺浸、沉铅，最后用 CH₄ 高温还原得到高纯铅，乙二胺和烯烃在“再生”后循环回用。",
+      "questionRefs": [],
+      "cardScroll": "top",
+      "runLabel": "全选运行"
+    },
+    {
+      "id": "storage",
+      "tab": "料仓",
+      "title": "精矿料仓",
+      "focus": "storage",
+      "chips": [
+        { "label": "料仓", "detail": "PbS（含少量 ZnS、CdS）" },
+        { "label": "配料", "detail": "空气 · 硫酸" }
+      ],
+      "equation": "",
+      "body": [
+        "硫化铅精矿的主要成分是 PbS，还混有少量 ZnS 和 CdS。",
+        "加压氧化前先把精矿与硫酸、空气按比例配料；ZnS、CdS 中的 Zn²⁺、Cd²⁺ 会进入酸性溶液，后面用 pH 分步沉淀与 Pb 分开。"
+      ],
+      "caption": "精矿从料仓进入配料系统：空气提供 O₂，硫酸提供 H⁺ 和 SO₄²⁻，为加压氧化做准备。",
+      "questionRefs": [1, 3],
+      "cardScroll": "question3",
+      "runLabel": "全选运行"
+    },
+    {
+      "id": "oxidation",
+      "tab": "加压氧化",
+      "title": "加压氧化釜",
+      "focus": "oxidation",
+      "chips": [
+        { "label": "加压氧化釜", "detail": "O₂ · H₂SO₄ · 加压" },
+        { "label": "酸性溶液", "detail": "Zn²⁺ / Cd²⁺ 进入液相" }
+      ],
+      "equation": "2PbS + O₂ + 4H⁺ + 2SO₄²⁻ =加压= 2PbSO₄ + 2S + 2H₂O",
+      "body": [
+        "PbS 中 S 由 -2 价升到 0 价，O₂ 得电子；H⁺、SO₄²⁻ 来自硫酸，产物有单质 S。",
+        "加压增大 O₂ 的压强（或浓度），单位体积内活化分子数增多，有效碰撞频率提高，反应加快。"
+      ],
+      "caption": "加压氧化釜里，PbS 被 O₂ 氧化成 PbSO₄ 并析出单质 S；加压让氧气浓度升高，反应明显加快。",
+      "questionRefs": [2, 3],
+      "cardScroll": "question2",
+      "runLabel": "全选运行"
+    },
+    {
+      "id": "leaching",
+      "tab": "胺浸",
+      "title": "胺浸槽",
+      "focus": "leaching",
+      "chips": [
+        { "label": "胺浸槽", "detail": "PbSO₄ → [Pb(en)₂]SO₄" },
+        { "label": "配位", "detail": "配位原子 N" }
+      ],
+      "equation": "PbSO₄ + 2en → [Pb(en)₂]SO₄",
+      "body": [
+        "乙二胺（en）是二元弱碱，N 上有孤对电子，能与 Pb²⁺ 形成可溶性配合物 [Pb(en)₂]SO₄。",
+        "Pb 进入液相，Zn²⁺、Cd²⁺ 留在酸性溶液里，实现第一步分离。"
+      ],
+      "caption": "胺浸把 PbSO₄ 变成可溶的 [Pb(en)₂]SO₄，铅进入液相；Zn²⁺、Cd²⁺ 留在酸性溶液，实现分离。",
+      "questionRefs": [4],
+      "cardScroll": "question4",
+      "runLabel": "全选运行"
+    },
+    {
+      "id": "precipitation",
+      "tab": "沉铅",
+      "title": "沉铅塔",
+      "focus": "precipitation",
+      "chips": [
+        { "label": "沉铅塔", "detail": "通 CO₂" },
+        { "label": "沉淀", "detail": "Pb₂(OH)₂CO₃" }
+      ],
+      "equation": "2[Pb(en)₂]²⁺ + CO₂ + 3H₂O → Pb₂(OH)₂CO₃↓ + 4enH⁺",
+      "body": [
+        "通入 CO₂ 后，CO₂ 与水生成碳酸，消耗溶液中的碱性物质，使配合物释放 Pb²⁺。",
+        "Pb²⁺ 转化为碱式碳酸铅 Pb₂(OH)₂CO₃ 沉淀，溶液 pH 减小；过滤后进入高温还原。"
+      ],
+      "caption": "沉铅塔通入 CO₂，配合物释放 Pb²⁺ 并生成碱式碳酸铅沉淀；溶液 pH 减小，CO₂ 来自还原工段循环。",
+      "questionRefs": [4],
+      "cardScroll": "question4",
+      "runLabel": "全选运行"
+    },
+    {
+      "id": "reduction",
+      "tab": "还原",
+      "title": "高温还原炉",
+      "focus": "reduction",
+      "chips": [
+        { "label": "高温还原炉", "detail": "CH₄ 还原" },
+        { "label": "CO₂ 循环", "detail": "返回沉铅" }
+      ],
+      "equation": "2Pb₂(OH)₂CO₃ + CH₄ =高温= 4Pb + 3CO₂ + 4H₂O",
+      "body": [
+        "CH₄ 中 C 由 -4 价升到 +4 价，生成 CO₂；Pb 由 +2 价降到 0 价，得到单质 Pb。",
+        "生成的 CO₂ 返回沉铅工序循环使用。若改用炭，固体炭易混入铅中，铅纯度下降。"
+      ],
+      "caption": "高温还原炉中 CH₄ 把 Pb₂(OH)₂CO₃ 还原为 Pb，C 由 -4 价升到 +4 价生成 CO₂，CO₂ 返回沉铅工序。若改用炭，固体炭易混入铅中，铅纯度下降。",
+      "questionRefs": [2],
+      "cardScroll": "question2",
+      "runLabel": "全选运行"
+    },
+    {
+      "id": "regeneration",
+      "tab": "再生",
+      "title": "再生槽",
+      "focus": "regeneration",
+      "chips": [
+        { "label": "再生", "detail": "Ca(OH)₂" },
+        { "label": "循环", "detail": "en / 烯烃 回胺浸" }
+      ],
+      "equation": "Ca(OH)₂ + (enH)₂SO₄ → CaSO₄ + 2en + 2H₂O",
+      "body": [
+        "再生槽加入 Ca(OH)₂，把含钙物质转化为 CaSO₄、CaCO₃（含钙粗产品）。",
+        "同时回收乙二胺和烯烃，返回胺浸循环使用；真正循环的是 en 和烯烃，Ca(OH)₂ 是再生试剂。"
+      ],
+      "caption": "再生槽用 Ca(OH)₂ 处理母液，得到含钙粗产品，并回收乙二胺和烯烃返回胺浸，实现试剂循环。",
+      "questionRefs": [4],
+      "cardScroll": "question4",
+      "runLabel": "全选运行"
+    },
+    {
+      "id": "product",
+      "tab": "成品",
+      "title": "成品库",
+      "focus": "product",
+      "chips": [
+        { "label": "铅锭", "detail": "高纯 Pb" },
+        { "label": "纯度", "detail": "≥ 99.99%" }
+      ],
+      "equation": "Pb²⁺ + 2e⁻ → Pb",
+      "body": [
+        "还原得到的铅经精炼、浇铸，得到高纯铅锭。",
+        "全程注意：加压氧化把 S 固定为单质 S，胺浸—沉铅—再生构成试剂闭环，减少排放。"
+      ],
+      "caption": "还原得到的铅经精炼、浇铸，成为高纯铅锭；S 以单质形式回收，en、烯烃和 CO₂ 循环使用。",
+      "questionRefs": [],
+      "cardScroll": "top",
+      "runLabel": "全选运行"
+    }
+  ]
+}
